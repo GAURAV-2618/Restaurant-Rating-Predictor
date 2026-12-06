@@ -1,28 +1,104 @@
-# Installation and operation
+# Installation Guide
 
-## Existing Windows project (recommended)
-1. Back up the project, including the current model artifact and README. Extract this documentation ZIP into the project root, not into tests/. On Windows replace the existing Readme.md with README.md rather than keeping duplicate case variants.
-2. Open the project in VS Code. Activate the existing environment: ` .\.venv\Scripts\Activate.ps1 ` (omit surrounding spaces). Keep your verified requirements.txt and Dataset.csv.
-3. Run `python -m pip check` and `python -m pytest`. The expected suite has 94 tests.
-4. If the version 8 artifact is already valid, no retraining is needed. Run `python -m streamlit run app.py`.
+## Prerequisites
 
-## Fresh environment
-Use a Python version compatible with your pinned dependencies. In PowerShell from the project root:
-```powershell
+- Python 3.13 (previously tested project environment)
+- Git
+- VS Code or Jupyter Notebook
+- Python virtual environment
+- Internet connection for dependency installation
+
+## Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/GAURAV-2618/Restaurant-Rating-Predictor.git
+cd Restaurant-Rating-Predictor
+```
+
+## Step 2: Create a Virtual Environment
+
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+```
+
+## Step 3: Activate the Virtual Environment
+
+Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+## Step 4: Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
 python -m pip install -r requirements-dev.txt
+```
+
+## Step 5: Verify Dependencies
+
+```bash
 python -m pip check
 ```
-The Error 17 archive does not contain requirements.txt; obtain the corrected runtime file from your working project. Do not substitute the older uploaded requirements file, which contains duplicate XGBoost declarations. Ensure Streamlit, NumPy, pandas, scikit-learn, SciPy, joblib, XGBoost, matplotlib, seaborn, Jupyter, ipykernel and SHAP are available. Exact Windows pins were not independently verified in Error 18.
 
-Place the authorized dataset at Dataset.csv. Open restaurant_predict.ipynb, select the .venv kernel, restart and Run All. This generates model_artifacts/restaurant_model.joblib with version 8 and source/dataset fingerprints. Do not load untrusted joblib files (deserialization can execute code).
+## Step 6: Verify the Dataset
+
+The dataset is included in the repository as Dataset.csv.
+
+Confirm that the file is available in the project root. A separate dataset download is not required.
+
+## Step 7: Generate the Model Artifact
+
+Open restaurant_predict.ipynb using Jupyter Notebook or VS Code.
+
+Select the project virtual environment as the notebook kernel, restart the kernel, and execute all notebook cells.
+
+The compatible version 8 model artifact is generated at:
+
+```text
+model_artifacts/restaurant_model.joblib
+```
+
+Generated artifacts are excluded from Git tracking.
+
+Regenerate the artifact whenever dataset or relevant source fingerprints change.
+
+## Step 8: Run Automated Tests
+
+```bash
+python -m pytest
+```
+
+The recorded regression suite contains 94 automated tests.
+
+## Step 9: Launch the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open http://localhost:8501 in your browser.
 
 ## Troubleshooting
-- Missing/stale/incompatible artifact: restart kernel and rerun notebook training/export; source or dataset changes require regeneration.
-- Import errors: verify `python -m pip --version` points to .venv, then check installed packages.
-- Dataset errors: check filename, encoding and required columns.
-- Prediction failures: inspect app.log or terminal; do not publish sensitive logs.
-- Stop Streamlit with Ctrl+C. Session state may reset on browser refresh or server restart.
 
-Documentation-only updates do not require artifact regeneration.
+| Problem | Solution |
+|---|---|
+| Missing dependencies | Install requirements using the activated environment |
+| Dataset not found | Verify Dataset.csv exists in the project root |
+| Model artifact missing | Execute the training notebook |
+| Stale model artifact | Restart the notebook kernel and run all cells |
+| Dependency incompatibility | Use the verified project dependency versions |
+| Application startup failure | Review terminal logs and run the regression suite |
+
+## Deployment
+
+Local execution requires the dataset and a compatible trained model artifact.
+
+Cloud deployment requires a separate deployment configuration that makes the trained artifact available to the hosted application.

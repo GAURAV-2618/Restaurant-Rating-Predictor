@@ -8,50 +8,42 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Jupyter checkpoints
-.ipynb_checkpoints/
-
-# Testing and coverage
+# Testing cache
 .pytest_cache/
 .coverage
 htmlcov/
 
-# Application logs
-*.log
-*.log.*
+# Jupyter cache
+.ipynb_checkpoints/
 
-# Trained model artifacts
-model_artifacts/
-
-# Dataset - pending redistribution permission
+# Generated model artifacts
+/model_artifacts/
 
 # Backup files
 *_backup.py
 *_backup.ipynb
 backup_error*/
 
-# Intermediate test scripts and reports
+# Temporary scripts and reports
+/remove_comments.py
 /test_currency.py
 /test-results.txt
-
-# Temporary archives
-*.zip
-*.tmp
-
-# Sensitive configuration
-.env
-.env.*
-!.env.example
-
-# Operating system files
-.DS_Store
-Thumbs.db
-
-# Temporary comment removal script
-/remove_comments.py
-
-/CHANGELOG.md
 /final-test-results.txt
 /coverage-results.csv
 /country-coverage-results.csv
 /requirements-lock.txt
+/CHANGELOG.md
+
+# Logs and temporary files
+*.log
+*.tmp
+*.zip
+
+# Environment variables and credentials
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Operating system files
+.DS_Store
+Thumbs.db

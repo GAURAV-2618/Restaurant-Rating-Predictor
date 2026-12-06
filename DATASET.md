@@ -1,20 +1,65 @@
-# Dataset documentation
+# Dataset Documentation
 
-Directly measured from the supplied Dataset.csv: 9,551 rows, 21 columns, 15 country codes; 7,403 positive-rated records, 2,148 excluded unrated records; 9 missing cuisine values; zero duplicate Restaurant IDs. India (code 1) accounts for 8,652 raw rows (90.59%) and 6,513 rated rows (87.97%). Rated records include 215 placeholder coordinate pairs and 18 zero costs, treated as missing. Minimum rated vote count is 4.
+## Dataset Overview
 
-| Raw columns | Role |
+The Restaurant Rating Predictor uses a historical restaurant dataset containing geographical information, restaurant characteristics, cuisines, pricing, customer engagement, and aggregate ratings.
+
+## Dataset Availability
+
+| Property | Details |
 |---|---|
-| Restaurant ID, Restaurant Name, Address, Locality, Locality Verbose | Identification/context, not model inputs |
-| Country Code, City | Categorical features and location lookup |
-| Latitude, Longitude | Representative coordinates learned from training |
-| Cuisines | Multi-label feature and derived cuisine count |
-| Average Cost for two, Currency | Local cost; relative cost feature; currency label for UI |
-| Has Table booking, Has Online delivery | Categorical features |
-| Is delivering now, Switch to order menu | Context, not model inputs |
-| Price range, Votes | Numeric features |
-| Aggregate rating | Regression target |
-| Rating color, Rating text | Descriptive labels, excluded from model to avoid target leakage |
+| File Name | Dataset.csv |
+| File Format | CSV |
+| Location | Project root directory |
+| Availability | Included in the GitHub repository |
+| Purpose | Machine learning, evaluation, and exploratory analysis |
 
-Derived features: Number of Cuisines, Relative Cost, Log Votes, Log Relative Cost. Numeric missing values are imputed within fitted pipelines. Unrated rows are excluded; results do not generalize automatically to unrated restaurants.
+## Dataset Characteristics
 
-Dataset source URL, collection date and redistribution license are not established by the supplied files. Obtain permission before publishing. Keep a local authorized copy named Dataset.csv; do not upload private or restricted data.
+| Attribute | Value |
+|---|---:|
+| Total Records | 9,551 |
+| Total Columns | 21 |
+| Countries | 15 |
+| Rated Restaurants | 7,403 |
+| Unrated Restaurants | 2,148 |
+| Training Records | 4,441 |
+| Calibration Records | 1,481 |
+| Testing Records | 1,481 |
+
+## Data Processing
+
+The dataset is processed using the project's existing preprocessing and feature engineering pipeline.
+
+Major processing operations include:
+
+- Input data validation.
+- Exclusion of unrated restaurants from model training.
+- Country-specific cost normalization.
+- Multi-label cuisine encoding.
+- Geographical feature engineering.
+- Logarithmic feature transformation.
+- Independent training, calibration, and testing splits.
+
+## Dataset Integrity
+
+The application uses SHA-256 fingerprint validation to ensure compatibility between the dataset, relevant source code, and trained model artifact.
+
+Modifying the dataset may require regeneration of the model artifact. The original dataset should be preserved unless an intentional dataset update is required.
+
+## Dataset Limitations
+
+- The dataset contains historical rather than real-time information.
+- Restaurant distribution varies across countries.
+- Geographical representation is imbalanced.
+- Unrated restaurants are excluded from model training.
+- Predictions depend on the quality and availability of restaurant attributes.
+- The dataset does not establish causal relationships between restaurant characteristics and ratings.
+
+## Dataset Source and Usage
+
+Original source: [Insert verified original dataset URL]
+
+License: [Insert verified dataset license]
+
+The dataset is used for educational, analytical, and machine learning purposes. Redistribution and usage must comply with the original dataset's applicable terms.

@@ -1,31 +1,75 @@
-# Model card — Restaurant Rating Predictor (artifact v8)
+# Model Card — Restaurant Rating Predictor
 
-## Intended use
-Educational regression on historical aggregate ratings, not restaurant certification, causal analysis or prediction of an individual review. Inputs include cost, price range, votes, city, country, cuisines and booking/delivery availability. Output is clipped to 0–5.
+## Model Overview
 
-## Models and protocol
-Linear Regression; Decision Tree (minimum leaf 5); Random Forest (300 trees, minimum leaf 2); XGBoost (400 trees, depth 6, learning rate 0.05). XGBoost is optional in code. Seed 42, 4,441 training, 1,481 calibration, 1,481 test records. Selection by five-fold training CV MAE. No final all-data refit. MAE, RMSE and R² are computed by the notebook; the supplied archive has no saved numerical point-metric report or executed notebook outputs. Do not reuse version 7 point metrics. Generate them locally. The earlier conversation reported XGBoost as selected; the supplied coverage CSV alone does not establish the CV winner.
+Restaurant Rating Predictor is a supervised machine learning regression system that estimates aggregate restaurant ratings using historical restaurant characteristics, pricing, cuisines, location, and customer votes.
 
-## Verified report values
-The following values were read from the actual Error 17 coverage-results.csv, not independently retrained in Error 18. Each row has 1,481 calibration and test observations.
+- **Project Version:** v1.0.0
+- **Artifact Version:** 8
+- **Target Variable:** Aggregate Rating
+- **Prediction Range:** 0–5
 
-| Model | Target | Empirical | Mean width |
-|---|---:|---:|---:|
-| Linear Regression | 80% | 79.07% | 0.826 |
-| Linear Regression | 90% | 89.13% | 1.149 |
-| Linear Regression | 95% | 94.53% | 1.477 |
-| Decision Tree | 80% | 83.25% | 0.997 |
-| Decision Tree | 90% | 91.22% | 1.331 |
-| Decision Tree | 95% | 96.69% | 1.697 |
-| Random Forest | 80% | 80.42% | 0.815 |
-| Random Forest | 90% | 90.07% | 1.115 |
-| Random Forest | 95% | 95.81% | 1.464 |
-| XGBoost | 80% | 80.15% | 0.810 |
-| XGBoost | 90% | 90.14% | 1.094 |
-| XGBoost | 95% | 95.14% | 1.394 |
+## Machine Learning Models
 
-## Calibration
-For absolute residuals r on independent calibration data, use order statistic ceil((n+1)*coverage). If rank exceeds n, use margin 5 (full bounded domain). Clip interval endpoints to [0,5]. Empirical coverage is the fraction of independent test targets inside the interval; mean width is average upper minus lower. Coverage assumes exchangeability and is marginal, not a probability guarantee for a specific restaurant. Country-level results are in country-coverage-results.csv; small groups yield unstable estimates. No country-specific calibration guarantee.
+- Linear Regression
+- Decision Tree Regressor
+- Random Forest Regressor
+- XGBoost Regressor (optional)
 
-## Risks and maintenance
-India dominates the data. Historical patterns may drift; votes may be unavailable for new restaurants. Country-relative cost is not purchasing-power or FX normalization. City medians lose precise location. SHAP explains model associations, not causality. Re-evaluate on representative new data and recalibrate whenever training changes. Only load trusted artifacts.
+## Dataset
+
+The project uses `Dataset.csv`.
+
+| Attribute | Value |
+|---|---:|
+| Total Records | 9,551 |
+| Countries | 15 |
+| Rated Restaurants | 7,403 |
+| Training Records | 4,441 |
+| Calibration Records | 1,481 |
+| Testing Records | 1,481 |
+
+Unrated restaurants are excluded from training.
+
+## Model Evaluation
+
+Models are evaluated using five-fold cross-validation, MAE, RMSE, and R². Model selection is based on the lowest mean cross-validation MAE.
+
+Recorded prediction interval performance at 90% target coverage:
+
+| Model | Empirical Coverage | Mean Width |
+|---|---:|---:|
+| Linear Regression | 89.13% | 1.149 |
+| Decision Tree | 91.22% | 1.331 |
+| Random Forest | 90.07% | 1.115 |
+| XGBoost | 90.14% | 1.094 |
+
+These are previously recorded evaluation results, not newly computed metrics. Current results can be generated using `restaurant_predict.ipynb`.
+
+## Explainability and Uncertainty
+
+- SHAP-based feature contribution analysis.
+- Split conformal prediction intervals at 80%, 90%, and 95% target coverage.
+- Independent calibration and testing datasets.
+- Marginal coverage under exchangeability assumptions.
+
+## Model Artifact
+
+- **Path:** `model_artifacts/restaurant_model.joblib`
+- **Validation:** SHA-256 fingerprint checks.
+- **Generation:** `restaurant_predict.ipynb`
+- **Testing:** 94 automated regression tests.
+
+The artifact is generated locally and must be regenerated when the dataset, fingerprinted source code, or model compatibility changes. Only load trusted artifacts.
+
+## Limitations
+
+- Historical and geographically imbalanced dataset.
+- Predictions depend on available restaurant attributes.
+- Prediction intervals do not guarantee individual or country-specific coverage.
+- SHAP explanations do not establish causality.
+- External validation remains pending.
+
+## Intended Use
+
+The model is intended for educational and analytical purposes, not live restaurant rating verification or guaranteed assessments of restaurant quality.
