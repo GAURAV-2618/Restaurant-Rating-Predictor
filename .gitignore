@@ -1,4 +1,4 @@
-# Virtual environments
+﻿# Virtual environments
 .venv/
 venv/
 env/
@@ -24,7 +24,6 @@ htmlcov/
 model_artifacts/
 
 # Dataset - pending redistribution permission
-Dataset.csv
 
 # Backup files
 *_backup.py
