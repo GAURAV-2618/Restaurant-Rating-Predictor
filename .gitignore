@@ -1,0 +1,58 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Application logs
+*.log
+*.log.*
+
+# Trained model artifacts
+model_artifacts/
+
+# Dataset - pending redistribution permission
+Dataset.csv
+
+# Backup files
+*_backup.py
+*_backup.ipynb
+backup_error*/
+
+# Intermediate test scripts and reports
+/test_currency.py
+/test-results.txt
+
+# Temporary archives
+*.zip
+*.tmp
+
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary comment removal script
+/remove_comments.py
+
+/CHANGELOG.md
+/final-test-results.txt
+/coverage-results.csv
+/country-coverage-results.csv
+/requirements-lock.txt
